@@ -96,9 +96,215 @@ a:focus-visible,summary:focus-visible{outline:2px solid #5af0d7;outline-offset:4
 .slide h3{font:700 22px/1.25 Outfit;margin-bottom:10px}.slide p{color:#aab5ce}
 .slide:nth-of-type(even){margin-top:110px}.slide:nth-of-type(odd){margin-bottom:110px}
 @media(max-height:600px){.slide.slide{margin:0}}
+/* light sweep that follows the scroll across every card */
+.deal{background-image:linear-gradient(110deg,transparent 40%,#ffffff26 50%,transparent 60%),linear-gradient(145deg,#ffffff14,#8b7cff12);background-size:300% 100%,100% 100%;background-position:var(--sweep,0%) 0,0 0;background-repeat:no-repeat}
+.slide>div{transform-style:preserve-3d;will-change:transform}
+/* hover effects for mouse users */
+@media(hover:hover){
+.feature-card,.course-card,.more article,.faq-item,.update-row,.dashboard{transition:box-shadow .35s,border-color .35s,opacity .9s,filter .5s}
+.feature-card:hover,.course-card:hover,.more article:hover,.faq-item:hover,.update-row:hover,.dashboard:hover{border-color:#5af0d7;box-shadow:0 0 0 1px #5af0d755,0 0 45px #5af0d740,0 24px 60px #000a;filter:brightness(1.15)}
+.feature-icon,.chip-icon,.brand-mark,.round-arrow{transition:rotate .5s cubic-bezier(.3,1.8,.4,1),scale .5s cubic-bezier(.3,1.8,.4,1),translate .25s}
+.feature-card:hover .feature-icon,.float-chip:hover .chip-icon,.brand:hover .brand-mark{rotate:360deg;scale:1.2}
+.course-card:hover .round-arrow{rotate:45deg;scale:1.25;background:#5af0d7;color:#07101d}
+.btn:hover{box-shadow:0 0 40px #78baff88}}
+/* tap feedback on touch screens */
+.feature-card:active,.course-card:active,.more article:active,.slide:active,.update-row:active{filter:brightness(1.3)}
+/* phones */
+@media(max-width:700px){
+html,body{overflow-x:clip}
+.hero-title{font-size:clamp(42px,13.5vw,68px)}.section-heading{font-size:clamp(32px,10vw,48px)}
+.hero-copy{font-size:14px}.hero-actions{flex-wrap:wrap;gap:12px}.btn{min-height:48px}
+.track{font-size:38px;gap:24px;padding-left:100vw}.slide{width:76vw}.slide>div{min-height:220px;padding:22px}
+.slide.slide{margin:0}.stage{height:100svh}
+.feature-card,.course-card,.dashboard,.faq-item,.update-row,.more article,.slide>div,.core-card,.float-chip,.contact-panel{backdrop-filter:none;-webkit-backdrop-filter:none;background-color:#111a30cc}
+.noise{display:none}.ghost{font-size:84px;opacity:.6}}
+/* Apple-style glass lettering on the big white text */
+.ch:not(.gradient-text),.section-heading .w:not(.gradient-text),.contact h2 .w:not(.gradient-text),.track>.pop{
+color:transparent;background:linear-gradient(165deg,#ffffffb3 8%,#ffffff4d 45%,#cfe0ff33 62%,#ffffff8c 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1px #ffffff8c}
+/* big coloured words are see-through too */
+.ch.gradient-text,.section-heading .w.gradient-text,.contact h2 .w.gradient-text,.track>.huge{opacity:.68;-webkit-text-stroke:1px #ffffff40}
+/* one smooth easing for every hover */
+.feature-card,.course-card,.more article,.faq-item,.update-row,.dashboard,.slide>div,.btn,.nav-links a,.dash-links a,.footer a,.text-link,.round-arrow,.feature-icon,.chip-icon,.brand-mark,.update-title,.update-arrow,.float-chip{
+transition-property:translate,rotate,scale,transform,opacity,filter,box-shadow,border-color,background-color,color!important;
+transition-duration:.45s!important;transition-timing-function:cubic-bezier(.22,1,.36,1)!important;transition-delay:0s!important}
+.slide>div{transition-property:translate,scale,box-shadow,border-color,filter!important}
+@media(hover:hover){.feature-card:hover,.course-card:hover,.more article:hover,.faq-item:hover,.dashboard:hover{filter:brightness(1.12)}
+.nav-links a:hover,.footer a:hover,.text-link:hover{color:#5af0d7;translate:0 -2px}.float-chip:hover{scale:1.06}}
+/* clean see-through lettering: one flat tint, no outline, no inner shine */
+.ch:not(.gradient-text),.section-heading .w:not(.gradient-text),.contact h2 .w:not(.gradient-text),.track>.pop{background:none;color:rgba(255,255,255,.62);-webkit-text-fill-color:rgba(255,255,255,.62);-webkit-text-stroke:0;text-shadow:none}
+.ch.gradient-text,.section-heading .w.gradient-text,.contact h2 .w.gradient-text,.track>.huge{-webkit-text-stroke:0;opacity:.75}
+.hero-title,.section-heading{letter-spacing:-.025em}
+.section-heading .w{transition:none}
+/* big white text wears the frosted chat-box material: slate on one side, misty light on the other */
+.ch:not(.gradient-text),.section-heading .w:not(.gradient-text),.contact h2 .w:not(.gradient-text),.track>.pop{
+color:transparent;-webkit-text-fill-color:transparent;
+background:linear-gradient(115deg,#8593ad99,#b9c8e4b3 55%,#e8f0ffd9);-webkit-background-clip:text;background-clip:text;
+filter:url(#frost)!important}
+.line{--p:0;list-style:none;position:relative;max-width:720px;margin:50px 0 0;padding:0 0 0 52px;display:grid;gap:26px}
+.line:before,.line:after{content:"";position:absolute;left:14px;top:0;bottom:0;width:3px;border-radius:3px;background:#ffffff1a}
+.line:after{background:linear-gradient(#5af0d7,#78baff,#aa91ff);transform:scaleY(var(--p));transform-origin:top;box-shadow:0 0 18px #5af0d7aa}
+.line li{position:relative;padding:22px 26px;border:1px solid #ffffff1f;border-radius:24px;background:#ffffff0a;opacity:.3;translate:40px 0;transition:opacity .5s,translate .6s cubic-bezier(.22,1,.36,1),border-color .4s,box-shadow .4s}
+.line li:before{content:"";position:absolute;left:-45px;top:28px;width:17px;height:17px;border-radius:50%;background:#1a2340;border:2px solid #ffffff40;z-index:1;transition:.4s}
+.line li.lit{opacity:1;translate:0 0}.line li.lit:before{background:#5af0d7;border-color:#fff;box-shadow:0 0 20px #5af0d7;scale:1.2}
+.line li:hover{border-color:#5af0d7;box-shadow:0 0 34px #5af0d733}
+.line h3{font:700 18px Outfit;margin-bottom:6px}.line p{font-size:13px;line-height:1.7;color:#aab5ce}
+.up{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:45;width:50px;height:50px;border-radius:50%;border:0;color:#fff;font-size:18px;cursor:pointer;background:radial-gradient(#10182e 62%,transparent 64%),conic-gradient(#5af0d7 var(--n,0%),#ffffff26 0);opacity:0;pointer-events:none;translate:0 20px;transition:opacity .35s,translate .35s,scale .25s}
+.up.show{opacity:1;pointer-events:auto;translate:0 0}.up:hover{scale:1.12}
+/* coloured headings back to their original solid colour */
+.ch.gradient-text,.section-heading .w.gradient-text,.contact h2 .w.gradient-text,.track>.huge{opacity:1;-webkit-text-stroke:0;filter:none}
+.track>.huge{color:#5af0d7}
+/* small finishing touches */
+section[id]{scroll-margin-top:20px}
+.section-kicker:after{content:"";display:block;width:0;height:2px;margin-top:10px;border-radius:2px;background:linear-gradient(90deg,#5af0d7,#aa91ff);transition:width 1s .2s cubic-bezier(.22,1,.36,1)}
+.section-kicker.visible:after,.contact-panel.visible .section-kicker:after{width:90px}
+.contact-panel .section-kicker:after{margin-left:auto;margin-right:auto}
+.faq-item[open] summary~p{animation:answer .5s cubic-bezier(.22,1,.36,1)}
+@keyframes answer{from{opacity:0;translate:0 -12px}}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+/* keep every timeline dot exactly on the centre of the line (line centre = 15.5px) */
+.line li,.line li.lit{opacity:1;translate:none}
+.line li:before{box-sizing:border-box;width:18px;height:18px;left:-46.5px}
+.line li>*{opacity:.3;translate:30px 0;transition:opacity .5s,translate .6s cubic-bezier(.22,1,.36,1)}
+.line li.lit>*{opacity:1;translate:0 0}
+/* same breathing room for the newer sections as for the rest */
+#path,#safety,#words{padding-top:70px;padding-bottom:70px}
+#path .section-heading,#safety .section-heading,#words .section-heading{margin-top:28px;line-height:1.15}
+#path .line,#safety .more,#words .more{margin-top:48px}
+@media(max-width:700px){
+#path,#safety,#words{padding-top:44px;padding-bottom:44px}
+#path .section-heading,#safety .section-heading,#words .section-heading{margin-top:20px}
+#path .line,#safety .more,#words .more{margin-top:32px}
+.line li{padding:18px 18px}}
+/* small section labels stay lined up with their headings */
+.section-kicker.reveal{transform:none!important}
+#boot{position:fixed;inset:0;width:100%;height:100%;z-index:4000}
+
+.site-header,.hero-content,.hero-visual{transition:opacity .7s}
+.ch,.ch.gradient-text{animation:none!important}
+@keyframes form{from{opacity:0;filter:blur(14px);scale:1.3}}
+.toy{animation-delay:3.2s!important}
+.hero-copy.reveal,.hero-actions.reveal,.hero-meta.reveal{transition-delay:0s}
+/* the contact card is always rounded, also while scrolling */
+.contact-panel{border-radius:34px!important;overflow:hidden}
+@media(max-width:900px){.contact-panel{clip-path:none!important}.contact-panel .section-kicker:after{margin-left:0}}
+/* on phones revealed blocks were left 38px off to the side: settle them in place */
+.reveal.visible.from-left:not(.tilt),.reveal.visible.from-right:not(.tilt){transform:none}
+@media(max-width:700px){.hero-visual.reveal.visible{transform:translateX(50%) scale(.65)!important}}
+/* small text: brighter and a little bigger so it reads clearly */
+.more p,.line p,.feature-card p,.course-card p,.slide p,.faq-item p,.intro-text p,.section-headline p,.student-copy p,.updates-head p,.faq-intro p,.contact-panel p{color:#d3dcef;font-size:14px;line-height:1.7}
+@media(max-width:700px){
+.more p,.line p,.feature-card p,.course-card p,.slide p,.faq-item p,.intro-text p,.section-headline p,.student-copy p,.updates-head p,.faq-intro p,.contact-panel p,.hero-copy{color:#e4ebfa;font-size:15.5px}
+.more h3,.line h3{font-size:18px}
+.more article,.line li,.feature-card,.course-card,.slide>div,.faq-item{background-color:#141d36f2;filter:none!important}
+.section-kicker,.course-type,.tiny-label,.update-tag,.dash-label{font-size:11px}
+.dash-welcome small,.dash-stats small,.float-chip small,.hero-meta,.footer,.update-date small{font-size:12px;color:#c3cde3}
+.dash-links a,.text-link{font-size:14px}}
+/* phone menu items slide in one after another */
+@media(max-width:700px){.nav-links.open>a{animation:menuIn .45s cubic-bezier(.22,1,.36,1) both}
+.nav-links.open>a:nth-of-type(2){animation-delay:.05s}.nav-links.open>a:nth-of-type(3){animation-delay:.1s}.nav-links.open>a:nth-of-type(4){animation-delay:.15s}.nav-links.open>a:nth-of-type(5){animation-delay:.2s}.nav-links.open>a:nth-of-type(n+6){animation-delay:.25s}}
+@keyframes menuIn{from{opacity:0;translate:30px 0}}
+.faq-item[open]{border-color:#5af0d799;box-shadow:0 0 28px #5af0d726}
 </style>
 </head>
 <body>
+<script>
+// Loading screen: dots fly in and settle directly into the shapes of the page itself
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const root = document.documentElement; root.classList.add('booting');
+  const cv = document.createElement('canvas'); cv.id = 'boot'; document.body.append(cv);
+  const ctx = cv.getContext('2d'), W = cv.width = innerWidth, H = cv.height = innerHeight;
+  const N = W < 700 ? 1500 : 3000, clamp = v => Math.min(1, Math.max(0, v)), ease = v => 1 - Math.pow(1 - v, 3);
+  const done = () => { root.classList.remove('booting'); cv.remove(); };
+  setTimeout(done, 5500);
+  // draw a simple sketch of the first screen, then take dot positions from it
+  function blueprint() {
+    const off = document.createElement('canvas'); off.width = W; off.height = H;
+    const g = off.getContext('2d', { willReadFrequently: true });
+    g.fillStyle = g.strokeStyle = '#fff'; g.lineWidth = 2; g.textBaseline = 'middle';
+    const each = (s, fn) => document.querySelectorAll(s).forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.width && r.top < H && r.left < W) fn(el, r, getComputedStyle(el));
+    });
+    each('.hero-title .w, .brand > span:last-child, .nav-links > a, .eyebrow', (el, r, c) => {
+      const big = el.classList.contains('w'), size = parseFloat(c.fontSize);
+      const text = el.closest('.brand') ? 'CYBERWORLD' : el.textContent.trim();
+      g.font = `${c.fontWeight} ${size}px ${c.fontFamily}`;
+      const paint = g.createLinearGradient(r.left, 0, r.right, 0);
+      paint.addColorStop(0, '#62f4dc'); paint.addColorStop(.5, '#78baff'); paint.addColorStop(1, '#b29aff');
+      g.fillStyle = el.classList.contains('gradient-text') || el.querySelector('.gradient-text') ? paint : (big ? '#c9d0e0' : c.color);
+      g.fillText(text, r.left, r.top + (big ? (r.height - size * .2) / 2 : r.height / 2), r.width);
+    });
+    g.fillStyle = '#8b97b5';
+    each('.hero-copy', (el, r) => { for (let y = r.top + 8; y < r.bottom; y += 24) g.fillRect(r.left, y, r.width * .9, 2); });
+    each('.hero-actions .btn, .core-card, .brand-mark, .float-chip, .menu-toggle', (el, r, c) => {
+      g.beginPath(); g.roundRect(r.left, r.top, r.width, r.height, Math.min(parseFloat(c.borderRadius) || 6, r.height / 2));
+      const fill = g.createLinearGradient(r.left, 0, r.right, 0); fill.addColorStop(0, '#5af0d7'); fill.addColorStop(1, '#aa91ff');
+      if (el.matches('.btn-primary')) { g.fillStyle = fill; g.fill(); }
+      else { g.strokeStyle = '#6f7fb0'; g.stroke(); }
+    });
+    const data = g.getImageData(0, 0, W, H).data, spots = [];
+    for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) { const q = (y * W + x) * 4; if (data[q + 3] > 100) spots.push([x, y, `rgb(${data[q]},${data[q + 1]},${data[q + 2]})`]); }
+    return spots;
+  }
+  let dots, start;
+  function begin() {
+    // settle the home pieces first so the dots aim at their final places
+    const pieces = [...document.querySelectorAll('.hero .reveal')];
+    pieces.forEach(el => { el.style.transition = 'none'; el.classList.add('visible'); });
+    document.body.offsetHeight;
+    const spots = blueprint();
+    pieces.forEach(el => el.style.transition = '');
+    if (!spots.length) return done();
+    // every dot starts on a wide spinning galaxy around the centre
+    dots = Array.from({ length: N }, (_, i) => {
+      const s = spots[Math.floor(i * spots.length / N)], dx = s[0] - W / 2, dy = s[1] - H / 2;
+      const r = Math.hypot(dx, dy), a = Math.atan2(dy, dx);
+      return { r, a, far: Math.max(W, H) * (.25 + Math.random() * .7), turn: 2.5 + Math.random() * 2, color: s[2], x: s[0], y: s[1], lag: Math.random() * .45 };
+    });
+    requestAnimationFrame(frame);
+  }
+  // a soft round brush that rubs the dark cover away
+  const brush = document.createElement('canvas'); brush.width = brush.height = 64;
+  const bg = brush.getContext('2d'), soft = bg.createRadialGradient(32, 32, 0, 32, 32, 32);
+  soft.addColorStop(0, 'rgba(0,0,0,1)'); soft.addColorStop(1, 'rgba(0,0,0,0)'); bg.fillStyle = soft; bg.fillRect(0, 0, 64, 64);
+  function frame(now) {
+    start ??= now;
+    const t = (now - start) / 1000, open = clamp((t - 2) / 1.3), last = clamp((t - 2.9) / .6);
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = `rgba(5,8,18,${1 - last})`; ctx.fillRect(0, 0, W, H);
+    if (open > 0) {
+      // the real page opens out of each dot
+      ctx.globalCompositeOperation = 'destination-out';
+      for (let i = 0; i < dots.length; i += 5) {
+        const d = dots[i], size = ease(clamp(open * 1.45 - d.lag)) * (W < 700 ? 170 : 240);
+        if (size > 1) ctx.drawImage(brush, d.x - size / 2, d.y - size / 2, size, size);
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    ctx.globalAlpha = 1 - clamp((t - 2.25) / .9);
+    for (const d of dots) {
+      const k = clamp((t - d.lag) / 1.55), e = k * k * (3 - 2 * k);
+      const r = d.far + (d.r - d.far) * e, a = d.a + (1 - e) * d.turn;
+      const size = 2 + (1 - e) * 1.5;
+      ctx.fillStyle = e > .75 ? d.color : `hsl(${170 + d.turn * 40},90%,72%)`;
+      ctx.fillRect(W / 2 + Math.cos(a) * r, H / 2 + Math.sin(a) * r, size, size);
+    }
+    if (t < 3.5) requestAnimationFrame(frame); else done();
+  }
+  addEventListener('DOMContentLoaded', () => setTimeout(begin, 60));
+})();
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<filter id="frost" x="-10%" y="-10%" width="120%" height="125%" color-interpolation-filters="sRGB">
+<feComponentTransfer in="SourceAlpha" result="solid"><feFuncA type="linear" slope="6"/></feComponentTransfer>
+<feMorphology in="solid" operator="erode" radius="1" result="inner"/><feComposite in="solid" in2="inner" operator="out" result="edge"/>
+<feFlood flood-color="#fff" flood-opacity=".65"/><feComposite in2="edge" operator="in" result="rim"/>
+<feGaussianBlur in="solid" stdDeviation="7" result="blur"/><feFlood flood-color="#cfe0ff" flood-opacity=".3"/><feComposite in2="blur" operator="in" result="glow"/>
+<feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/><feMergeNode in="rim"/></feMerge>
+</filter></svg>
+
+
   <div class="noise"></div>
   <div class="scroll-progress" id="scrollProgress"></div>
   <header class="site-header" id="top">
@@ -195,6 +401,18 @@ a:focus-visible,summary:focus-visible{outline:2px solid #5af0d7;outline-offset:4
     <div class="more"><article class="reveal"><h3>1. Log in</h3><p>Use the student details shared with you.</p></article><article class="reveal"><h3>2. Check your details</h3><p>Make sure your name and course are spelled correctly.</p></article><article class="reveal"><h3>3. View your certificate</h3><p>Contact support if anything looks wrong.</p></article></div>
     </section>
 
+    <section class="path section" id="path">
+      <div class="section-kicker reveal">YOUR JOURNEY</div>
+      <h2 class="section-heading reveal">From first step to <span class="gradient-text">certificate.</span></h2>
+      <ol class="line"><li><h3>Show your curiosity</h3><p>Pick a skill that interests you and set a small goal.</p></li><li><h3>Practise regularly</h3><p>Short, steady practice helps ideas stay with you.</p></li><li><h3>Build something</h3><p>Try a document, a web page or a small project of your own.</p></li><li><h3>Check your record</h3><p>Log in and make sure your details are correct.</p></li><li><h3>Keep your certificate safe</h3><p>Store a copy and share it only where it is needed.</p></li></ol>
+    </section>
+
+    <section class="section" id="safety">
+      <div class="section-kicker reveal">STAY SAFE ONLINE</div>
+      <h2 class="section-heading reveal">Small habits, <span class="gradient-text">strong safety.</span></h2>
+      <div class="more"><article class="reveal"><h3>Strong passwords</h3><p>Use a long, different password for every account.</p></article><article class="reveal"><h3>Think before you click</h3><p>Check who sent a link before opening it.</p></article><article class="reveal"><h3>Protect your details</h3><p>Never share a login or one-time code with anyone.</p></article></div>
+    </section>
+
     <section class="updates section" id="events">
       <div class="section-kicker reveal">04 / WHAT'S HAPPENING</div><div class="updates-head reveal"><h2 class="section-heading">Stay in the <span class="gradient-text">loop.</span></h2><p>Announcements, opportunities, and fresh ideas from Cyber World.</p></div>
       <div class="update-list">
@@ -205,6 +423,12 @@ a:focus-visible,summary:focus-visible{outline:2px solid #5af0d7;outline-offset:4
       </div>
     </section>
 
+
+    <section class="section" id="words">
+      <div class="section-kicker reveal">DIGITAL WORDS</div>
+      <h2 class="section-heading reveal">Tech terms, <span class="gradient-text">made simple.</span></h2>
+      <div class="more"><article class="reveal"><h3>Browser</h3><p>The app you use to open websites.</p></article><article class="reveal"><h3>Cloud storage</h3><p>Saving files online so you can reach them from any device.</p></article><article class="reveal"><h3>Algorithm</h3><p>A set of clear steps for solving a problem.</p></article><article class="reveal"><h3>Encryption</h3><p>Scrambling information so only the right person can read it.</p></article><article class="reveal"><h3>Phishing</h3><p>A fake message that tries to steal your details.</p></article><article class="reveal"><h3>Backup</h3><p>A spare copy of your files in case something is lost.</p></article></div>
+    </section>
 
     <section class="faq-section section" id="faq">
       <div class="section-kicker reveal">05 / QUICK ANSWERS</div>
@@ -282,7 +506,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 
   // Background: one set of dots that reshapes itself for every section
   const canvas = document.createElement('canvas'); canvas.id = 'bg'; document.body.prepend(canvas);
-  const ctx = canvas.getContext('2d'), N = innerWidth < 700 ? 450 : 900, T = Math.PI * 2;
+  const ctx = canvas.getContext('2d'), N = innerWidth < 700 ? 260 : 900, T = Math.PI * 2;
   const rand = i => { const v = Math.sin(i * 91.7) * 43758.5; return v - Math.floor(v); };
   // Draw a picture on a hidden canvas, then give every dot one spot inside it
   function sample(draw) {
@@ -330,11 +554,11 @@ document.getElementById('year').textContent=new Date().getFullYear();
                  ['students',3,-.5,185], ['events',4,.5,45], ['faq',5,-.6,265], ['contact',6,.45,170]];
   let W, H, tops;
   function size() {
-    const d = Math.min(devicePixelRatio, 2);
+    const d = Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2);
     W = innerWidth; H = innerHeight; canvas.width = W * d; canvas.height = H * d;
     ctx.setTransform(d, 0, 0, d, 0, 0);
   }
-  size(); addEventListener('resize', size);
+  size(); let lastW = innerWidth; addEventListener('resize', () => { if (innerWidth !== lastW || innerWidth > 700) { lastW = innerWidth; size(); } });
 
   const dash = $('.dashboard'), panel = $('.contact-panel');
   const seen = el => clamp((innerHeight - el.getBoundingClientRect().top) / (innerHeight * .8));
@@ -439,6 +663,132 @@ document.getElementById('year').textContent=new Date().getFullYear();
     title.append(t);
   });
   title.style.position = 'relative';
+})();
+</script>
+<script>
+// Cards deal themselves into place, tied to the scroll position
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const $$ = s => [...document.querySelectorAll(s)], clamp = v => Math.min(1, Math.max(0, v));
+  const cards = $$('.feature-card, .course-card, .more article, .update-row, .faq-item').map(el => {
+    el.classList.add('deal');
+    const index = [...el.parentElement.children].indexOf(el);
+    return { el, index, row: el.matches('.update-row, .faq-item') };
+  });
+  const slides = $$('.slide > div');
+  // position on the page without counting the animation itself
+  const pageTop = el => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
+  function draw() {
+    const H = innerHeight, W = innerWidth;
+    cards.forEach(({ el, index, row }) => {
+      const t = clamp((scrollY + H - pageTop(el) - (W > 700 ? (index % 3) * 60 : 0)) / (H * (W > 700 ? .5 : .28)));
+      const left = Math.pow(1 - t, 3), side = index % 2 ? 1 : -1;
+      el.style.setProperty('--sweep', `${100 - t * 100}%`);
+      if (t === 1) { el.style.translate = el.style.rotate = el.style.scale = ''; return; }
+      // rows slide in from alternate sides, grid cards fan out from a stack
+      const fan = W > 700 ? (1 - (index % 3)) : 0;
+      el.style.translate = row ? `${side * left * (W > 700 ? 45 : 14)}% 0` : `${fan * left * 90}% ${left * 180}px`;
+      el.style.rotate = row ? `${side * left * 8}deg` : `${(fan || side) * left * -22}deg`;
+      el.style.scale = 1 - left * .35;
+    });
+    slides.forEach(el => {
+      // sideways cards turn to face you as they cross the middle of the screen
+      const r = el.parentElement.getBoundingClientRect();
+      const d = Math.max(-1, Math.min(1, (r.left + r.width / 2 - W / 2) / (W / 2)));
+      el.style.transform = `perspective(900px) rotateY(${d * -48}deg) scale(${1.08 - Math.abs(d) * .2})`;
+    });
+  }
+  let queued = false;
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(() => { draw(); queued = false; }); } };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); draw();
+})();
+</script>
+<script>
+// Headings build word by word and text rises with the scroll, in both directions
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const $$ = s => [...document.querySelectorAll(s)], clamp = v => Math.min(1, Math.max(0, v));
+  const top = el => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
+  const heads = $$('.section-heading, .contact h2');
+  const lines = $$('.intro-text p, .section-headline p, .student-copy p, .updates-head p, .faq-intro p, .dash-links a, .contact-panel p');
+  function draw() {
+    const H = innerHeight;
+    const progress = el => clamp((scrollY + H * .96 - top(el)) / (H * .4));
+    heads.forEach(head => {
+      const p = progress(head), words = head.querySelectorAll('.w');
+      words.forEach((w, i) => {
+        const t = clamp(p * (words.length + 2) / 3 - i / 3), done = t === 1;
+        w.style.opacity = done ? '' : t;
+        w.style.transform = done ? 'none' : `translateY(${(1 - t) * .9}em) rotateX(${(t - 1) * 80}deg)`;
+        w.style.filter = done ? 'none' : `blur(${(1 - t) * 10}px)`;
+      });
+    });
+    lines.forEach((el, i) => {
+      const t = progress(el), done = t === 1;
+      el.style.opacity = done ? '' : t;
+      el.style.translate = done ? '' : `${el.matches('a') ? (1 - t) * (60 + i * 6) : 0}px ${(1 - t) * 40}px`;
+    });
+  }
+  let queued = false;
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(() => { draw(); queued = false; }); } };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); draw();
+})();
+</script>
+<button class="up" aria-label="Back to top">↑</button>
+<script>
+// Timeline draws itself with the scroll, and a ring button shows page progress
+(() => {
+  const list = document.querySelector('.line'), items = [...list.children], up = document.querySelector('.up');
+  function draw() {
+    const mark = innerHeight * .7, r = list.getBoundingClientRect();
+    list.style.setProperty('--p', Math.min(1, Math.max(0, (mark - r.top) / r.height)));
+    items.forEach(li => li.classList.toggle('lit', li.getBoundingClientRect().top < mark));
+    const all = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    up.style.setProperty('--n', `${all * 100}%`);
+    up.classList.toggle('show', scrollY > innerHeight);
+  }
+  up.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+  addEventListener('scroll', draw, { passive: true }); addEventListener('resize', draw); draw();
+})();
+</script>
+<script>
+// Slow aurora clouds and shooting stars behind the dots
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const m = window.dotPointer = { x: -999, y: -999, tap: -1e9 };
+  const at = e => { m.x = e.clientX; m.y = e.clientY; };
+  addEventListener('pointermove', at, { passive: true });
+  addEventListener('pointerdown', e => { at(e); m.tap = performance.now(); }, { passive: true });
+  const away = () => { m.x = m.y = -999; };
+  addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') away(); });
+  addEventListener('pointercancel', away);
+  document.documentElement.addEventListener('pointerleave', away);
+
+  const sky = document.createElement('canvas'); sky.id = 'sky'; document.body.prepend(sky);
+  const ctx = sky.getContext('2d');
+  let W, H, meteor = null, next = 1500;
+  const size = () => { W = sky.width = Math.ceil(innerWidth / 2); H = sky.height = Math.ceil(innerHeight / 2); };
+  size(); addEventListener('resize', size);
+  (function frame(time = 0) {
+    requestAnimationFrame(frame);
+    ctx.clearRect(0, 0, W, H);
+    const s = scrollY * .0007, t = time * .00012;
+    [[170, 0], [225, 2.1], [272, 4.2]].forEach(([hue, off], i) => {
+      const x = W * (.5 + .42 * Math.sin(t + off + s)), y = H * (.5 + .38 * Math.cos(t * 1.3 + off + s * 1.6));
+      const r = Math.max(W, H) * (.42 + .06 * Math.sin(t * 2 + i));
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, `hsla(${hue + Math.sin(s) * 30},85%,55%,.17)`); g.addColorStop(1, 'transparent');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    });
+    if (!meteor && time > next) meteor = { x: W * (.3 + Math.random() * .7), y: Math.random() * H * .4, born: time };
+    if (meteor) {
+      const age = (time - meteor.born) / 900, x = meteor.x - age * W * .5, y = meteor.y + age * H * .35;
+      const g = ctx.createLinearGradient(x, y, x + 90, y - 45);
+      g.addColorStop(0, `rgba(220,245,255,${Math.max(0, 1 - age)})`); g.addColorStop(1, 'transparent');
+      ctx.strokeStyle = g; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 90, y - 45); ctx.stroke();
+      if (age >= 1) { meteor = null; next = time + 2500 + Math.random() * 3500; }
+    }
+  })();
 })();
 </script>
 </body>
