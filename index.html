@@ -204,6 +204,84 @@ section[id]{scroll-margin-top:20px}
 .nav-links.open>a:nth-of-type(2){animation-delay:.05s}.nav-links.open>a:nth-of-type(3){animation-delay:.1s}.nav-links.open>a:nth-of-type(4){animation-delay:.15s}.nav-links.open>a:nth-of-type(5){animation-delay:.2s}.nav-links.open>a:nth-of-type(n+6){animation-delay:.25s}}
 @keyframes menuIn{from{opacity:0;translate:30px 0}}
 .faq-item[open]{border-color:#5af0d799;box-shadow:0 0 28px #5af0d726}
+.heart{height:230vh;position:relative}.heart-stage{position:sticky;top:0;height:100vh;display:grid;place-items:center;padding:0 8%}
+.feel{max-width:880px;text-align:center;font:700 clamp(28px,4.6vw,60px)/1.4 Outfit;text-shadow:0 0 18px #050812,0 0 40px #050812}
+.feel span{opacity:.12;transition:opacity .35s,text-shadow .5s}.feel span.lit{opacity:1}.feel em{font-style:normal}
+.feel em span{color:#5af0d7}.feel em span.lit{text-shadow:0 0 24px #5af0d7aa}
+/* one spacing rhythm for every section */
+main>section#about,main>section#programs,main>section#students,main>section#path,main>section#safety,main>section#events,main>section#words,main>section#faq{padding-top:80px;padding-bottom:80px}
+#about .section-heading,#programs .section-heading,#students .section-heading,#path .section-heading,#safety .section-heading,#events .section-heading,#words .section-heading,#faq .section-heading{margin-top:24px;margin-bottom:0}
+main>section#contact{padding-top:60px}
+/* menu names: clearer and 1px bigger */
+.site-header .nav-links>a{color:#eef3ff;font-size:13px;font-weight:700}
+.site-header .nav-links>a.active,.site-header .nav-links>a:hover{color:#5af0d7}
+@media(max-width:700px){
+main>section#about,main>section#programs,main>section#students,main>section#path,main>section#safety,main>section#events,main>section#words,main>section#faq{padding-top:56px;padding-bottom:56px}
+#about .section-heading,#programs .section-heading,#students .section-heading,#path .section-heading,#safety .section-heading,#events .section-heading,#words .section-heading,#faq .section-heading{margin-top:18px}
+.site-header .nav-links>a{font-size:12px}}
+/* let the text breathe: letters, words and lines */
+.hero-title,.section-heading,.contact h2{letter-spacing:0!important;word-spacing:.08em;line-height:1.24!important}
+.track{word-spacing:.08em}
+.feel{letter-spacing:.005em;word-spacing:.06em}
+.section-headline p,.updates-head p,.student-copy p,.faq-intro p,.intro-text p,.contact-panel p{margin-top:22px;line-height:1.85}
+.student-copy .btn,.faq-intro .text-link,.intro-text .text-link,.contact-panel .btn{margin-top:24px}
+.more h3,.line h3,.feature-card h3,.course-info h3,.slide h3{margin-bottom:12px;line-height:1.35;letter-spacing:0}
+.update-row{column-gap:22px}.update-title{line-height:1.6}.update-date small{margin-top:6px;display:block}
+.faq-item summary{line-height:1.6;column-gap:14px}
+.hero-copy{margin-top:26px;line-height:1.9}
+@media(max-width:700px){
+.hero-title,.section-heading,.contact h2{line-height:1.3!important}
+.site-header .nav-links>a{letter-spacing:.02em;padding-top:14px;padding-bottom:14px}}
+/* once scrolled, page text fades out before it reaches the logo and menu */
+.site-header:before{content:"";position:absolute;left:-10vw;right:-10vw;top:-20px;bottom:-34px;z-index:-1;pointer-events:none;background:linear-gradient(#070b17 0,#070b17 68%,#070b1700);opacity:0;transition:opacity .35s}
+.site-header.under:before{opacity:1}
+/* the home text always starts below the logo, however small the screen is */
+main>section.hero{height:auto;min-height:max(620px,100svh);padding-top:140px}
+@media(max-width:700px){main>section.hero{min-height:950px;padding-top:135px}}
+.hero .eyebrow{line-height:1.7}
+/* logo: more tilt, never squeezed, ready for your own image */
+.brand{flex-shrink:0;white-space:nowrap}
+.site-header .brand-mark{width:36px;height:36px;transform:rotate(-14deg)}
+.brand-mark img{width:100%;height:100%;object-fit:contain;border-radius:7px}
+/* use the menu button whenever the full menu cannot fit beside the logo */
+@media(max-width:1000px){
+.site-header .menu-toggle{display:flex;flex-direction:column;gap:5px;padding:10px;z-index:60;margin-left:auto}
+.menu-toggle span{width:22px;height:2px;background:#e9f2ff}
+.site-header .nav-links{position:absolute;top:100%;left:0;width:100%;padding:18px 7% 24px;display:flex;flex-direction:column;align-items:stretch;gap:0;background:#0c1224;border-radius:0 0 24px 24px;opacity:0;visibility:hidden;transform:translateY(-10px);transition:.3s}
+.site-header .nav-links.open{opacity:1;visibility:visible;transform:none}
+.nav-links .nav-cta{margin-top:10px;text-align:center}}
+@media(max-width:360px){.site-header .brand{font-size:14px}.brand small{letter-spacing:1.4px}}
+/* open menu: two neat columns, half left and half right, with no crossing line */
+@media(max-width:1000px){
+.site-header .nav-links{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto) auto;grid-auto-flow:column;column-gap:14px;row-gap:10px}
+.site-header .nav-links>a:not(.nav-cta){padding:13px 16px;border-radius:14px;background:#ffffff0a;font-size:13px;text-align:left}
+.site-header .nav-links>a:not(.nav-cta):after{display:none}
+.site-header .nav-links>a.active{background:#5af0d71f}
+.site-header .nav-links>.nav-cta{grid-column:1/-1;grid-row:4;margin-top:6px}}
+/* logo stays still, with only a very slight tilt */
+.brand-mark,.brand:hover .brand-mark,.site-header .brand-mark{rotate:none!important;scale:none!important;transform:rotate(-3deg)!important}
+/* contact: travelling light around the card, floating envelope, livelier button */
+@property --turn{syntax:"<angle>";initial-value:0deg;inherits:false}
+.contact-panel{position:relative;border:2px solid transparent!important;background:linear-gradient(#111a33e8,#111a33e8) padding-box,conic-gradient(from var(--turn),#5af0d7,#78baff33,#aa91ff,#78baff22,#5af0d7) border-box!important;animation:turn 6s linear infinite}
+@keyframes turn{to{--turn:360deg}}
+.mail{position:absolute;right:9%;top:16%;width:clamp(64px,12vw,120px);aspect-ratio:3/2;border:2px solid #5af0d7;border-radius:14px;background:linear-gradient(145deg,#5af0d726,#aa91ff33);box-shadow:0 0 40px #5af0d755;animation:hover-mail 4s ease-in-out infinite;pointer-events:none}
+.mail:before{content:"";position:absolute;left:14%;right:14%;top:-6%;aspect-ratio:1;border-right:2px solid #5af0d7;border-bottom:2px solid #5af0d7;transform:scaleY(.62) rotate(45deg)}
+@keyframes hover-mail{50%{translate:0 -16px;rotate:6deg}}
+.contact .btn{animation:call 2.4s ease-out infinite}
+@keyframes call{0%{box-shadow:0 0 0 0 #5af0d799}70%,100%{box-shadow:0 0 0 18px #5af0d700}}
+.contact .btn span{display:inline-block;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{translate:4px -4px}}
+@media(max-width:700px){.mail{top:22px;right:22px;width:56px}}
+@media(prefers-reduced-motion:reduce){.contact-panel,.mail,.contact .btn,.contact .btn span{animation:none}}
+/* see-through card so the dot envelope shows; the light ring is drawn on its own layer */
+.contact-panel{background:#111a3340!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;animation:none!important}
+.contact-panel:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;background:conic-gradient(from var(--turn),#5af0d7,#78baff22,#aa91ff,#78baff11,#5af0d7);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:turn 6s linear infinite}
+.contact p{text-shadow:0 2px 14px #050812}
+.footer{padding-bottom:90px}
+/* closing line: words drop in from above, one after another, instead of filling with colour */
+.feel span{display:inline-block;opacity:0;translate:0 -110px;rotate:-12deg;filter:blur(8px);transition:opacity .35s,translate .6s cubic-bezier(.3,1.6,.45,1),rotate .6s cubic-bezier(.3,1.6,.45,1),filter .35s,text-shadow .5s}
+.feel span.lit{opacity:1;translate:0 0;rotate:0deg;filter:none}
+@media(prefers-reduced-motion:reduce){.feel span{opacity:1;translate:none;rotate:none;filter:none;transition:none}}
 </style>
 </head>
 <body>
@@ -217,6 +295,7 @@ section[id]{scroll-margin-top:20px}
   const N = W < 700 ? 1500 : 3000, clamp = v => Math.min(1, Math.max(0, v)), ease = v => 1 - Math.pow(1 - v, 3);
   const done = () => { root.classList.remove('booting'); cv.remove(); };
   setTimeout(done, 5500);
+  cv.addEventListener('pointerdown', () => { cv.style.transition = 'opacity .35s'; cv.style.opacity = 0; setTimeout(done, 350); });
   // draw a simple sketch of the first screen, then take dot positions from it
   function blueprint() {
     const off = document.createElement('canvas'); off.width = W; off.height = H;
@@ -236,7 +315,20 @@ section[id]{scroll-margin-top:20px}
       g.fillText(text, r.left, r.top + (big ? (r.height - size * .2) / 2 : r.height / 2), r.width);
     });
     g.fillStyle = '#8b97b5';
-    each('.hero-copy', (el, r) => { for (let y = r.top + 8; y < r.bottom; y += 24) g.fillRect(r.left, y, r.width * .9, 2); });
+    // every small word is sketched exactly where the browser puts it
+    each('.hero-copy, .hero-meta > span, .hero-actions .btn, .code-mark, .bracket', (el, r, c) => {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), range = document.createRange();
+      while (walker.nextNode()) {
+        const node = walker.currentNode, c2 = getComputedStyle(node.parentElement);
+        g.font = `${c2.fontWeight} ${c2.fontSize} ${c2.fontFamily}`;
+        g.fillStyle = el.matches('.btn-primary') ? '#07101d' : c2.color;
+        for (const m of node.textContent.matchAll(/\S+/g)) {
+          range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length);
+          const q = range.getBoundingClientRect();
+          g.fillText(m[0], q.left, q.top + q.height / 2, q.width);
+        }
+      }
+    });
     each('.hero-actions .btn, .core-card, .brand-mark, .float-chip, .menu-toggle', (el, r, c) => {
       g.beginPath(); g.roundRect(r.left, r.top, r.width, r.height, Math.min(parseFloat(c.borderRadius) || 6, r.height / 2));
       const fill = g.createLinearGradient(r.left, 0, r.right, 0); fill.addColorStop(0, '#5af0d7'); fill.addColorStop(1, '#aa91ff');
@@ -264,31 +356,27 @@ section[id]{scroll-margin-top:20px}
     });
     requestAnimationFrame(frame);
   }
-  // a soft round brush that rubs the dark cover away
-  const brush = document.createElement('canvas'); brush.width = brush.height = 64;
-  const bg = brush.getContext('2d'), soft = bg.createRadialGradient(32, 32, 0, 32, 32, 32);
-  soft.addColorStop(0, 'rgba(0,0,0,1)'); soft.addColorStop(1, 'rgba(0,0,0,0)'); bg.fillStyle = soft; bg.fillRect(0, 0, 64, 64);
   function frame(now) {
     start ??= now;
-    const t = (now - start) / 1000, open = clamp((t - 2) / 1.3), last = clamp((t - 2.9) / .6);
+    const t = (now - start) / 1000, mix = clamp((t - 2) / 1.4), last = mix * mix * (3 - 2 * mix);
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = `rgba(5,8,18,${1 - last})`; ctx.fillRect(0, 0, W, H);
-    if (open > 0) {
-      // the real page opens out of each dot
-      ctx.globalCompositeOperation = 'destination-out';
-      for (let i = 0; i < dots.length; i += 5) {
-        const d = dots[i], size = ease(clamp(open * 1.45 - d.lag)) * (W < 700 ? 170 : 240);
-        if (size > 1) ctx.drawImage(brush, d.x - size / 2, d.y - size / 2, size, size);
-      }
-      ctx.globalCompositeOperation = 'source-over';
-    }
-    ctx.globalAlpha = 1 - clamp((t - 2.25) / .9);
+    const glow = clamp((t - 2.3) / 1.1);
+    ctx.globalAlpha = 1 - glow * glow * (3 - 2 * glow);
+    ctx.globalCompositeOperation = 'lighter';
     for (const d of dots) {
       const k = clamp((t - d.lag) / 1.55), e = k * k * (3 - 2 * k);
       const r = d.far + (d.r - d.far) * e, a = d.a + (1 - e) * d.turn;
       const size = 2 + (1 - e) * 1.5;
       ctx.fillStyle = e > .75 ? d.color : `hsl(${170 + d.turn * 40},90%,72%)`;
-      ctx.fillRect(W / 2 + Math.cos(a) * r, H / 2 + Math.sin(a) * r, size, size);
+      const x = W / 2 + Math.cos(a) * r, y = H / 2 + Math.sin(a) * r;
+      // while flying, each dot leaves a short glowing tail that shrinks as it lands
+      if (d.px !== undefined && e < .97) {
+        ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = size * .7;
+        ctx.beginPath(); ctx.moveTo(x + (d.px - x) * 2.2, y + (d.py - y) * 2.2); ctx.lineTo(x, y); ctx.stroke();
+      }
+      d.px = x; d.py = y;
+      ctx.fillRect(x, y, size, size);
     }
     if (t < 3.5) requestAnimationFrame(frame); else done();
   }
@@ -444,8 +532,12 @@ section[id]{scroll-margin-top:20px}
       </div>
     </section>
 
+    <section class="heart" id="heart"><div class="heart-stage">
+      <p class="feel">Behind every certificate is a late night, a second try, and someone who did not give up. <em>This space is for them.</em></p>
+    </div></section>
+
     <section class="contact section" id="contact">
-      <div class="contact-panel reveal"><div class="contact-grid"></div><div class="section-kicker">06 / LET'S CONNECT</div><h2>Ready to create<br><span class="gradient-text">what's next?</span></h2><p>Have a question or want to know more? Reach out and start a conversation. For certificate help, include your full name and course.</p><a class="btn btn-primary" href="mailto:hello@cyberworld.example">Contact Cyber World <span>↗</span></a><span class="contact-decoration">CW<span>.</span></span></div>
+      <div class="contact-panel reveal"><span class="mail" aria-hidden="true"></span><div class="contact-grid"></div><div class="section-kicker">06 / LET'S CONNECT</div><h2>Ready to create<br><span class="gradient-text">what's next?</span></h2><p>Have a question or want to know more? Reach out and start a conversation. For certificate help, include your full name and course.</p><a class="btn btn-primary" href="mailto:hello@cyberworld.example">Contact Cyber World <span>↗</span></a><span class="contact-decoration">CW<span>.</span></span></div>
     </section>
   </main>
   <footer class="footer"><a class="brand footer-brand" href="#home"><span class="brand-mark"><i></i><i></i><i></i></span><span>CYBER<span class="brand-accent">WORLD</span><small>LEARN • BUILD • GROW</small></span></a><span>© <span id="year"></span> CYBER WORLD. ALL RIGHTS RESERVED.</span><a href="#top">BACK TO TOP ↑</a></footer>
@@ -547,11 +639,12 @@ document.getElementById('year').textContent=new Date().getFullYear();
       path(g, [[150,170],[150,240]]); g.fillRect(90, 240, 120, 28);
     }),
     sample(text('?', 270)),
-    sample(g => { g.strokeRect(30, 75, 240, 160); path(g, [[30,75],[150,170],[270,75]]); })  // envelope
+    sample(g => { g.strokeRect(30, 75, 240, 160); path(g, [[30,75],[150,170],[270,75]]); }),  // envelope
+    sample(g => { g.beginPath(); g.moveTo(150,265); g.bezierCurveTo(-30,150,40,10,150,90); g.bezierCurveTo(260,10,330,150,150,265); g.lineWidth = 26; g.stroke(); })  // heart
   ];
   // section id -> shape, sideways position, colour hue
   const stops = [['home',0,0,170], ['about',1,.5,205], ['programs',2,.55,260],
-                 ['students',3,-.5,185], ['events',4,.5,45], ['faq',5,-.6,265], ['contact',6,.45,170]];
+                 ['students',3,-.5,185], ['events',4,.5,45], ['faq',5,-.6,265], ['heart',6,0,170], ['heartEnd',6,0,170], ['contact',6,.22,170]];
   let W, H, tops;
   function size() {
     const d = Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2);
@@ -567,12 +660,15 @@ document.getElementById('year').textContent=new Date().getFullYear();
   (function frame(time) {
     pos += (scrollY - pos) * .3;
     const max = document.documentElement.scrollHeight - H;
-    tops = stops.map(s => Math.min(document.getElementById(s[0]).offsetTop, max));
+    tops = stops.map(s => {
+      const box = document.getElementById(s[0] === 'heartEnd' ? 'heart' : s[0]);
+      return Math.min(box.offsetTop + (s[0] === 'heartEnd' ? box.offsetHeight - H * .8 : 0), max);
+    });
     let k = 0; while (k < stops.length - 2 && pos >= tops[k + 1]) k++;
     // morph progress follows the scroll distance between two sections, one to one
     const raw = clamp((pos - tops[k]) / Math.max(1, tops[k + 1] - tops[k])), t = raw;
     const A = stops[k], B = stops[k + 1], mix = (a, b) => a + (b - a) * t;
-    const burst = Math.sin(raw * Math.PI), now = (time || 0) * .001;
+    const burst = A[1] === B[1] ? 0 : Math.sin(raw * Math.PI), now = (time || 0) * .001;
     const angle = Math.sin(now * .5) * .25, cos = Math.cos(angle), sin = Math.sin(angle);
     const phone = W < 700, unit = Math.min(W, H) * .36;
     const cx = W / 2 + (phone ? 0 : mix(A[2], B[2]) * W * .5), hue = mix(A[3], B[3]);
@@ -789,6 +885,40 @@ document.getElementById('year').textContent=new Date().getFullYear();
       if (age >= 1) { meteor = null; next = time + 2500 + Math.random() * 3500; }
     }
   })();
+})();
+</script>
+<script>
+// The closing thought lights up one word at a time as you scroll
+(() => {
+  const box = document.querySelector('.heart'), line = box.querySelector('.feel'), words = [];
+  const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT), nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => node.replaceWith(...node.textContent.split(/(\s+)/).map(part => {
+    if (!part.trim()) return part;
+    const s = document.createElement('span'); s.textContent = part; words.push(s); return s;
+  })));
+  function draw() {
+    const r = box.getBoundingClientRect(), p = (innerHeight * .35 - r.top) / Math.max(1, r.height - innerHeight * .9);
+    words.forEach((w, i) => w.classList.toggle('lit', p * words.length > i));
+  }
+  addEventListener('scroll', draw, { passive: true }); addEventListener('resize', draw); draw();
+})();
+</script>
+<script>
+(() => {
+  const head = document.querySelector('.site-header');
+  const check = () => head.classList.toggle('under', scrollY > 20);
+  addEventListener('scroll', check, { passive: true }); check();
+})();
+</script>
+<script>
+// Put a file named logo.png in the same folder and it replaces the drawn logo
+(() => {
+  const img = new Image();
+  img.onload = () => document.querySelectorAll('.brand-mark').forEach(mark => {
+    const copy = img.cloneNode(); copy.alt = ''; mark.replaceChildren(copy);
+  });
+  img.src = 'logo.png';
 })();
 </script>
 </body>
